@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "the-legend-of-larping",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "raylib"
+  ],
+  "builtin-baseline": "d68a18f57975d5fc80fc33a24c176bfc0801b344"
+}

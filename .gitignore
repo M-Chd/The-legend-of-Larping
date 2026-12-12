@@ -1,3 +1,7 @@
+docs/
+.vscode/
+src/lab/
+
 # Prerequisites
 *.d
 
@@ -66,3 +70,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio / CMake presets perso
+.vs/
+out/
+CMakeUserPresets.json
