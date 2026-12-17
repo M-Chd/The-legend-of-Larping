@@ -14,8 +14,8 @@ namespace tloz
         Player(){}
         Player(const Vector2& position) : m_position(position)
         {
-            m_hit_box.width = 20;
-            m_hit_box.height = 20;
+            m_hit_box.width = 45;
+            m_hit_box.height = 45;
             m_hit_box.x = m_position.x - m_hit_box.width /2 ;
             m_hit_box.y = m_position.y - m_hit_box.height / 2;
         }

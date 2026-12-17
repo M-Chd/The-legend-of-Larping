@@ -2,6 +2,7 @@
 #include <raylib.h>
 
 #include "core/game.h"
+#include "world/tile.h"
 
 constexpr int targetFps = 60;
 
@@ -15,6 +16,8 @@ int main()
     SetTargetFPS(targetFps);
 
     tloz::Game game{};
+    tloz::Tile tile = tloz::Tile(tloz::Tile::TileType::ground, tloz::Tile::TileTexture::none, { 100,50 });
+    
 
     while (!WindowShouldClose())
     {
@@ -41,6 +44,7 @@ int main()
 
         game.update(dt);
         game.draw();
+        tile.draw();
 
 
 
