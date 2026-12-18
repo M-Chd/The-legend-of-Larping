@@ -4,77 +4,68 @@
 
 namespace tloz
 {
-	constexpr int TILE_SIZE = 50; // 50 pixels
+	constexpr int TILE_SIZE = 50; // 50 pixels (800 / 16)
+
+	enum class TileType
+	{
+		none,
+		air,
+		wall,
+		water,
+		ground
+	};
+
+	enum class TileTexture
+	{
+		//textures
+		none,
+	};
 
 	struct Tile
 	{
-		enum class TileType
-		{
-			none,
-			air,
-			wall,
-			water,
-			ground
-		};
 
-		enum class TileTexture
-		{
-			//textures
-			none,
-		};
+		Tile() {};
+		Tile(TileType type, TileTexture texture) :
+			tile_type(type), tile_texture(texture){}
+
+		void draw(Vector2) const;
+		bool isWalkable();
 
 		TileType	tile_type{TileType::none};
 		TileTexture tile_texture{ TileTexture::none };
-		Vector2		pos{};
-		int			size{TILE_SIZE};
-		bool		is_walkable{ true };
-
-		void draw() const;
-
-		Tile(TileType type, TileTexture texture, Vector2 pos) :
-			tile_type(type), tile_texture(texture), pos(pos)
-		{
-			switch (type)
-			{
-			case TileType::wall:
-				this->is_walkable = false;
-				break;
-			case TileType::water:
-				this->is_walkable = false;
-				break;
-			case TileType::ground:
-				this->is_walkable = true;
-				break;
-			case TileType::air:
-				this->is_walkable = true;
-				break;
-			default:
-				this->is_walkable = false;
-				break;
-			}
-		}
-
 	};
 
-	void Tile::draw() const
+	void Tile::draw(Vector2 pos) const
 	{
 		switch (this->tile_type)
 		{
 		case TileType::wall:
-			DrawRectangleLines((int)pos.x, (int)pos.y, size, size, BROWN);
+			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, BROWN);
 			break;
 		case TileType::water:
-			DrawRectangleLines((int)pos.x, (int)pos.y, size, size, BLUE);
+			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, BLUE);
 			break;
 		case TileType::ground:
-			DrawRectangleLines((int)pos.x, (int)pos.y, size, size, WHITE);
+			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, WHITE);
 			break;
 		case TileType::air:
-			DrawRectangleLines((int)pos.x, (int)pos.y, size, size, GRAY);
+			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, GRAY);
 			break;
 		default:
-			DrawRectangleLines((int)pos.x, (int)pos.y, size, size, GRAY);
+			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, GRAY);
 			break;
 		};
+	}
+
+	bool Tile::isWalkable()
+	{
+		switch (tile_type)
+			{
+			case TileType::wall:	return false;
+			case TileType::water:	return false;
+			case TileType::ground:	return true;
+			case TileType::air:		return true;
+			default:				return false;
+			}
 	}
 }
