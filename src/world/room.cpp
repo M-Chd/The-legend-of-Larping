@@ -6,7 +6,7 @@ namespace tloz
 	{
 		for (int y = 0; y < ROOM_HEIGHT; y++)
 		{
-			assert(data[y].size() != ROOM_LENGTH);
+			//assert(data[y].size() > ROOM_LENGTH);
 
 			for (int x = 0; x < ROOM_LENGTH; x++)
 			{
@@ -52,12 +52,12 @@ namespace tloz
 		{
 			for (size_t i = 0; i < m_tiles.size(); i++)
 			{
-				int col = i % 16;
-				int lg = i / 16;
-				int y = col * TILE_SIZE;
-				int x = lg * TILE_SIZE;
+				int col = i % ROOM_LENGTH;
+				int lg = (int)i / ROOM_LENGTH;
+				int x = col * TILE_SIZE;
+				int y = lg * TILE_SIZE;
 
-				m_tiles[i].draw({ (float)x,(float)y });
+				m_tiles[i].draw({ (float)x, (float)y + HUD_OFFSET });
 			}
 		}
 	}

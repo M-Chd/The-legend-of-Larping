@@ -11,6 +11,7 @@ namespace tloz
 {
 	constexpr int ROOM_LENGTH = 16;
 	constexpr int ROOM_HEIGHT = 11;
+	constexpr int HUD_OFFSET = 4 * TILE_SIZE;
 
 	class Room
 	{

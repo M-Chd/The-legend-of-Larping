@@ -20,6 +20,6 @@ namespace tloz
 		"WWW......wwwww..",
 		"WWW......WWWWW..",
 		"www.............",
-		"................",
+		"WWWWWWWWWWWWWWWW",
 	};
 }

@@ -2,12 +2,12 @@
 #include <raylib.h>
 
 #include "core/game.h"
-#include "world/tile.h"
+#include "world/room.h"
 
 constexpr int targetFps = 60;
 
-const int screenWidth = 800;
-const int screenHeight = 600;
+const int screenWidth = 768;
+const int screenHeight = 720;
 
 int main()
 {
@@ -16,6 +16,7 @@ int main()
     SetTargetFPS(targetFps);
 
     tloz::Game game{};
+    tloz::Room room(tloz::room_test);
     
 
     while (!WindowShouldClose())
@@ -43,6 +44,7 @@ int main()
 
         game.update(dt);
         game.draw();
+        room.draw();
 
 
 
